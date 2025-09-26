@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Roya</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/contact.css') }}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oswald:wght@200..700&display=swap');
+    </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+
+
+        <div class="nav">
+            <div class="logo-container">
+                <a href='#'> <img src="{{ url_for('static', filename='images/logotrial.png') }}" alt="Logo" class="logo"> </a>
+            </div>
+            <a class="text" href="/">Home</a>
+            <a class="active" href="/">Predict</a>
+            <a class="text" href="/results">Results</a>
+            <a class="text" href="/contact">Contact Us</a>
+        </div>
+    </header>
+
+  <section class="contact">
+    <h1>CONTACT INFO</h1>
+    <div class="carousel-container">
+      <button class="carousel-btn left" id="prevBtn">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="carousel">
+
+        <div class="card">
+          <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>New Cairo Sales Office</h3>
+          <p><strong>Plot 69, Sector 1, Fifth Settlement,<br>New Cairo, Egypt</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="icon"><i class="fas fa-building"></i></div>
+          <h3>Headquarters</h3>
+          <p><strong>
+            3/1150 Emtedad Abdel Hameed Badawy St.,<br>
+            Sheraton Buildings, Heliopolis, Cairo, Egypt,<br>
+            11799
+          </strong></p>
+        </div>
+
+
+        <div class="card">
+          <div class="icon"><i class="fas fa-phone"></i></div>
+          <h3>Hotline</h3>
+          <p><strong>16466</strong></p>
+        </div>
+
+
+        <div class="card">
+          <div class="icon"><i class="fas fa-envelope"></i></div>
+          <h3>Email</h3>
+          <p><strong>Info@RoyaDevelopments.com</strong></p>
+        </div>
+      </div>
+
+      <button class="carousel-btn right" id="nextBtn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="carousel-indicators">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    const carousel = document.querySelector('.carousel');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateDots() {
+      const cardWidth = document.querySelector('.card').offsetWidth + 30;
+      const index = Math.round(carousel.scrollLeft / cardWidth);
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    carousel.addEventListener('scroll', updateDots);
+
+    prevBtn.addEventListener('click', () => {
+      const cardWidth = document.querySelector('.card').offsetWidth + 30;
+      carousel.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const cardWidth = document.querySelector('.card').offsetWidth + 30;
+      carousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    });
+  </script>
+   <footer>
+        <div class="footer-content">
+<img src="{{ url_for('static', filename='images/logotrial.png') }}" alt="" id="footer-logo">
+
+<div class="footer-links">
+  <a class="text" href="/">Home</a>
+            <a class="active" href="/">Predict</a>
+            <a class="text" href="/results">Results</a>
+            <a class="text" href="/contact">Contact Us</a>
+</div>
+
+<div class="media">
+<p>Get in Touch</p>
+<div class="social-icons">
+    <a href="https://www.instagram.com/royadevelopments?igsh=MXdnODQ5ejIxdWk5eQ==" target="_blank">
+        <img src="{{ url_for('static', filename='images/i.jpg') }}" alt="Instagram">
+      </a>
+<a href="https://www.facebook.com/share/1FLQ9zhsg7/?mibextid=wwXIfr" target="_blank">
+    <img src="{{ url_for('static', filename='images/f.jpg') }}" alt="Facebook">
+  </a>
+<a href="https://www.linkedin.com/company/roya-developments/" target="_blank">
+    <img src="{{ url_for('static', filename='images/l.jpg') }}" alt="LinkedIn">
+  </a>
+</div>
+</div>
+
+</div>
+    </footer>
+</body>
+</html>

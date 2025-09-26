@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/predict.css') }}">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oswald:wght@200..700&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+
+
+        <div class="nav">
+            <div class="logo-container">
+                <a href='#'> <img src="{{ url_for('static', filename='images/logotrial.png') }}" alt="Logo" class="logo"> </a>
+            </div>
+            <a class="text" href="/">Home</a>
+            <a class="active" href="/">Predict</a>
+            <a class="text" href="/results">Results</a>
+            <a class="text" href="/contact">Contact Us</a>
+        </div>
+    </header>
+
+    <h2>Please fill in this form</h2>
+   <form id="predictForm" method="POST" action="/predict" enctype="multipart/form-data">
+        <label class="label">Price</label>
+        <input type="number" id="box" name="price" step="0.01" min="0"><br>
+
+        <label class="label">Bedrooms</label>
+        <input type="number" id="box" name="bedrooms" min="0" step="1"><br>
+
+        <label class="label">Bathrooms</label>
+        <input type="number" id="box"  name="bathrooms" min="0" step="1"><br>
+
+        <div class="options">
+            <label class="label">Is there a parking slot?</label>
+            <div class="radio">
+                <input type="radio" id="yes" name="parking" value="yes">
+                <label for="yes" id="choices">Yes</label>
+                <input type="radio" id="no" name="parking" value="no">
+                <label for="no" id="choices">No</label>
+            </div>
+
+            <label for="furnishing" class="label">Furnishing Status:</label>
+            <select id="furnishing" name="furnishingstatus">
+                <option value="" disabled selected>-- Select Status --</option>
+                <option value="furnished">Furnished</option>
+                <option value="semi-furnished">Semi-Furnished</option>
+                <option value="unfurnished">Unfurnished</option>
+            </select>
+        </div>
+    </form>
+
+   <h2>OR</h2>
+    <div class="file-upload">
+        <label class="label">Upload your file here*</label>
+         <input type="file" name="file" form="predictForm">
+    </div>
+    <!-- الزرار برا الفورم لكن مربوط بيه -->
+    <button type="submit" id="predictbtn" form="predictForm">Predict</button>
+<footer>
+        <div class="footer-content">
+<img src="{{ url_for('static', filename='images/logotrial.png') }}" alt="" id="footer-logo">
+
+<div class="footer-links">
+  <a class="text" href="/">Home</a>
+            <a class="active" href="/">Predict</a>
+            <a class="text" href="/results">Results</a>
+            <a class="text" href="/contact">Contact Us</a>
+</div>
+
+<div class="media">
+<p>Get in Touch</p>
+<div class="social-icons">
+    <a href="https://www.instagram.com/royadevelopments?igsh=MXdnODQ5ejIxdWk5eQ==" target="_blank">
+        <img src="{{ url_for('static', filename='images/i.jpg') }}" alt="Instagram">
+      </a>
+<a href="https://www.facebook.com/share/1FLQ9zhsg7/?mibextid=wwXIfr" target="_blank">
+    <img src="{{ url_for('static', filename='images/f.jpg') }}" alt="Facebook">
+  </a>
+<a href="https://www.linkedin.com/company/roya-developments/" target="_blank">
+    <img src="{{ url_for('static', filename='images/l.jpg') }}" alt="LinkedIn">
+  </a>
+</div>
+</div>
+
+</div>
+    </footer>
+</body>
+</html>
